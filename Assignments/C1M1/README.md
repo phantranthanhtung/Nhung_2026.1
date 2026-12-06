@@ -1,9 +1,5 @@
 # Assignment 1 · Thống kê mảng số nguyên không dấu
-
 **Phan Trần Thanh Tùng** · Nhúng 2026.1
-
-Chương trình C phân tích 40 phần tử kiểu `unsigned char`, in mảng ban đầu, sắp xếp giảm dần và in bốn thống kê. Giá trị trung bình và trung vị được làm tròn xuống.
-
 ## Kết quả chạy
 
 ```text
