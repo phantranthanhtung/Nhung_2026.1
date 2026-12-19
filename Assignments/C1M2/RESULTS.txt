@@ -1,0 +1,82 @@
+===== 1/3   HOST   |   mingw32-make build PLATFORM=HOST =====
+if exist .platform-* del /q .platform-*
+gcc -DHOST -I../include/common -std=c99 -g -O0 -Wall -Werror -MMD -MP -c main.c -o main.o
+gcc -DHOST -I../include/common -std=c99 -g -O0 -Wall -Werror -MMD -MP -c memory.c -o memory.o
+gcc -std=c99 -g -O0 -Wall -Werror -Wl,-Map=c1m2.map main.o memory.o -o c1m2.out
+copy /y c1m2.out c1m2.exe >nul
+objdump -D c1m2.out > c1m2.asm
+size c1m2.out
+   text	   data	    bss	    dec	    hex	filename
+  14804	    176	    416	  15396	   3c24	c1m2.out
+
+Running c1m2.exe
+aXy72_L+R
+
+.platform-HOST
+c1m2.asm
+c1m2.exe
+c1m2.map
+c1m2.out
+interrupts_msp432p401r_gcc.c
+main.c
+main.d
+main.o
+Makefile
+memory.c
+memory.d
+memory.o
+sources.mk
+startup_msp432p401r_gcc.c
+system_msp432p401r.c
+
+===== 2/3   MSP432   |   mingw32-make build PLATFORM=MSP432 =====
+if exist .platform-* del /q .platform-*
+arm-none-eabi-gcc -DMSP432 -I../include/common -I../include/CMSIS -I../include/msp432 -std=c99 -g -O0 -Wall -Werror -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -MMD -MP -c main.c -o main.o
+arm-none-eabi-gcc -DMSP432 -I../include/common -I../include/CMSIS -I../include/msp432 -std=c99 -g -O0 -Wall -Werror -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -MMD -MP -c memory.c -o memory.o
+arm-none-eabi-gcc -DMSP432 -I../include/common -I../include/CMSIS -I../include/msp432 -std=c99 -g -O0 -Wall -Werror -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -MMD -MP -c startup_msp432p401r_gcc.c -o startup_msp432p401r_gcc.o
+arm-none-eabi-gcc -DMSP432 -I../include/common -I../include/CMSIS -I../include/msp432 -std=c99 -g -O0 -Wall -Werror -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -MMD -MP -c system_msp432p401r.c -o system_msp432p401r.o
+arm-none-eabi-gcc -DMSP432 -I../include/common -I../include/CMSIS -I../include/msp432 -std=c99 -g -O0 -Wall -Werror -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mgeneral-regs-only -MMD -MP -c interrupts_msp432p401r_gcc.c -o interrupts_msp432p401r_gcc.o
+arm-none-eabi-gcc -std=c99 -g -O0 -Wall -Werror -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Wl,-Map=c1m2.map -nostdlib -T ../msp432p401r.lds -Wl,--build-id=none,-e,Reset_Handler main.o memory.o startup_msp432p401r_gcc.o system_msp432p401r.o interrupts_msp432p401r_gcc.o -o c1m2.out
+arm-xilinx-eabi-objdump -D c1m2.out > c1m2.asm
+arm-xilinx-eabi-size c1m2.out
+   text	   data	    bss	    dec	    hex	filename
+   1740	      4	     12	   1756	    6dc	c1m2.out
+
+c1m2.out:     file format elf32-littlearm
+architecture: armv7e-m, flags 0x00000112:
+EXEC_P, HAS_SYMS, D_PAGED
+start address 0x00000631
+
+.platform-MSP432
+c1m2.asm
+c1m2.map
+c1m2.out
+interrupts_msp432p401r_gcc.c
+interrupts_msp432p401r_gcc.d
+interrupts_msp432p401r_gcc.o
+main.c
+main.d
+main.o
+Makefile
+memory.c
+memory.d
+memory.o
+sources.mk
+startup_msp432p401r_gcc.c
+startup_msp432p401r_gcc.d
+startup_msp432p401r_gcc.o
+system_msp432p401r.c
+system_msp432p401r.d
+system_msp432p401r.o
+
+===== 3/3   CLEAN   |   mingw32-make clean =====
+for %%f in (*.i *.d *.asm *.o c1m2.map c1m2.out c1m2.exe .platform-*) do @if exist "%%f" del /q "%%f"
+interrupts_msp432p401r_gcc.c
+main.c
+Makefile
+memory.c
+sources.mk
+startup_msp432p401r_gcc.c
+system_msp432p401r.c
+PASS - HOST, MSP432 and CLEAN
+
